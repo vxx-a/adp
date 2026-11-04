@@ -35,7 +35,7 @@ ADP owns the recorded root `ADP.md` guide, `.agents/adp/`, and the skills in `.a
 
 1. **Design first.** Before editing code, schemas, configuration, or tests, use the shared [change-planning guidance](development.md#each-change). Record consequential design deltas in `plan/`; eligible [small changes](development.md#small-changes) need only a brief task summary. Reuse an agreed design when it already covers the work.
 2. **Follow the plan.** Reconcile each implemented portion into existing `docs/` within the same scoped change. Assess design, architecture, and overview upward; update only changed meaning. Keep requirements distinct from implemented descriptions.
-3. **Prune the plan.** Remove completed items. `plan/` holds what's left and `docs/` holds what exists.
+3. **Remove completed plans.** Apply [plan cleanup](development.md#plan-cleanup) after verification. `plan/` holds what's left and `docs/` holds what exists.
 
 Follow the shared [development workflow](development.md) for baseline discovery, canonical definitions, partial delivery, and evidence, and [collaboration policy](collaboration.md) for delegation and independent review.
 

@@ -33,7 +33,7 @@ Explicit implementation requests authorize the bounded fix. Small changes with s
 - Resolve material assumptions, risks, and blocked decisions before dependent implementation.
 - Check the verification approach and scope. Design agreement alone does not authorize implementation; request that step explicitly.
 
-The agent reconciles implemented portions into current `docs/` and retains unfinished plans. You need not approve ordinary local implementation choices again.
+The agent reconciles implemented portions into current `docs/`, removes completed plan files after required checks and reviews pass, and retains unfinished work. You need not approve ordinary local implementation choices again.
 
 ## Verify before accepting
 

@@ -32,7 +32,15 @@ Plan downward from requirements through architecture and program design to code.
 3. Agree on the step under [user involvement](rules.md#working-with-the-user). Design-only agreement does not authorize implementation. During implementation, put exact definitions in API declarations, schemas, constraints, and configuration as applicable; current docs link to them instead of duplicating inventories.
 4. Implement the agreed portion, applying [security guidance](security.md). Update invalidated decisions before implementing different behavior.
 5. Reconcile the implemented portion into current docs within the same scoped change. Assess impact upward; update only views whose meaning changes. Describe relevant transitional behavior and compatibility limits.
-6. Review implementation against the agreed design and current descriptions against code. Preserve lasting decisions before pruning completed plan items; retain unfinished work. Report completion and stop at the authorized step boundary.
+6. Review implementation against the agreed design and current descriptions against code. Apply [plan cleanup](#plan-cleanup), report completion, and stop at the authorized step boundary.
+
+## Plan cleanup
+
+After the scoped result is delivered, required acceptance checks and independent reviews pass, and current docs are reconciled:
+
+- Preserve lasting decisions and constraints in their owning docs. Keep required review evidence, including disputed claims and resolutions, with the change review or handoff before removing it from a plan.
+- Remove completed items from mixed plans; delete a plan file when no unfinished work remains. Retain blocked, unapplied, unverified, and later work. Creating or approving a plan does not complete its implementation.
+- Repair affected links and indexes and run the documentation reference checker after cleanup. Keep existing `plan/` directories available for future work.
 
 ## Small changes
 

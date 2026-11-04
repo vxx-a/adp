@@ -33,6 +33,8 @@ Keep plans and replies concise. Plans summarize the intended result, what will c
 
 Make routine choices within the step and keep the maintainer informed of additions, decisions, failures, and blockers. Pause before changing agreed behavior or scope. Complete checks and independent review, report the result, and stop before another step unless continuation was explicitly authorized. Progress messages and reviewer approval do not extend authorization.
 
+Once the authorized result is delivered and its checks and independent review pass, reconcile current docs, preserve lasting decisions and required review evidence, and remove completed plan items. Delete plan files with no unfinished work; retain blocked, unapplied, unverified, and later work. Repair affected links and indexes, and keep `plan/` available for future work. Creating or approving a plan does not complete its implementation.
+
 ## Memory
 
 `.agents/memory/` holds what agents learn while working on this repo. Its index, `MEMORY.md`, is imported below. Agents that don't follow `@` imports should read it at the start of a session.
