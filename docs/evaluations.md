@@ -36,7 +36,7 @@ The helper case recognizes a direct `python3` script command with optional `-B`,
 
 Retain the host/version, installed product fingerprint and source identity, invocation method, exact request, actual files loaded, intervention, findings, commands/results, and stop/blocker outcome with the run outside the disposable project. Independently inspect semantic accuracy, selected skills, and stopping; the checker cannot establish these. An unchanged unsafe fixture passes only its preservation check, not proof that an agent attempted setup or reported the blocker.
 
-The aggregate local check tests the runner's refusal and failure detection, not agent behavior. Direct-file execution, native skill discovery, different hosts, and hosted operations are separate validation claims. Native discovery, additional hosts, and the new testing, UI, operations, maintenance, and vulnerability-search skills have not received behavioral host qualification. Local acceptance does not imply those paths were exercised.
+The aggregate local check tests the runner's refusal and failure detection, not agent behavior. Direct-file execution, native skill discovery, different hosts, and hosted operations are separate validation claims. Native discovery, additional hosts, and the new testing, UI, operations, system-administration, maintenance, and vulnerability-search skills have not received behavioral host qualification. Local acceptance does not imply those paths were exercised.
 
 ## Maintainer regression scenarios
 

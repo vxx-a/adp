@@ -56,7 +56,7 @@ Follow the [collaboration policy](collaboration.md) for ownership, dispatch trig
 
 ## Acceptance and evidence
 
-- Examine connected code and failure paths behind stated guarantees. Source references help find evidence; valid links and passing tests alone do not establish agreement.
+- Compare affected docs, code comments, and examples with requirements, contracts, implementation, and tests. Examine connected code and failure paths behind stated guarantees. Source references help find evidence; valid links and passing tests alone do not establish agreement.
 - Defects, stale descriptions, and missing checks can coexist. Resolve disagreements or record limitations; unresolved differences block affected acceptance claims. Describing a defect does not accept it or change a requirement.
 - Failed, unavailable, skipped, inconclusive, or unexpectedly empty required checks cannot pass a gate. Preserve initial failures after diagnostic retries. Do not weaken obligations or checks to fit an implementation.
 - Keep check results and review findings with the change or handoff. Current docs retain commands and actual product limits, not review chronology or fixture narratives. Keep secrets out of reports.

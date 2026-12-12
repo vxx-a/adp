@@ -5,7 +5,7 @@ Rules from ADP, the Agentic Development Pipeline. `AGENTS.md` imports this file.
 ## Working with the user
 
 - Follow the user's instructions. Raise conflicts or known problems before acting, with a recommended resolution. Use the [task context guide](usage.md) when shaping requirements or acceptance.
-- Keep replies concise and lead with the main point. Omit repeated background and routine work narration. Keep progress updates to material changes or blockers; link supporting detail while keeping material risks and unresolved questions visible.
+- Keep replies, plans, and docs concise. In each, lead with the decision or result, state material risks, blockers, and open questions once, and link supporting detail. Omit repeated background and routine work narration; keep progress updates to material changes or blockers. Limit plans to the intended result, affected changes, and acceptance checks of the [change summary](development.md#each-change).
 - Before editing, identify the authorized step: intended result, affected artifacts, design decisions, and acceptance checks. Obtain agreement for that step; existing authorization applies only to that step or an explicitly named sequence. Agreement on a design alone does not authorize implementation.
 - Make routine choices within the authorized step. Keep the user informed of additions, decisions, failures, and blockers. Pause before changing scope, requirements, contracts, acceptance criteria, or agreed behavior; while waiting, continue only independent work within that step.
 - Reuse existing context and authorization. Before a merge, deployment, destructive operation, or live-system change, make the result reviewable and check that authorization covers the action and target. Ask again if scope or material facts change; silence is not approval.
@@ -73,7 +73,8 @@ Apply [security guidance](security.md). Every PR needs [security review](../skil
 
 - When establishing or changing CI/CD, deployment, recovery, or monitoring configuration, read the [ops setup policy](ops-setup.md).
 - When checking an environment's health, investigating alerts, or inspecting service and agent runs, read the [monitoring policy](monitoring.md).
-- Load neither for other work.
+- When executing an existing runbook on a named host for service lifecycle, package maintenance, or disk or filesystem housekeeping, use [system administration](../skills/adp-system-admin/SKILL.md).
+- Load none of these for other work.
 
 ## Host configuration
 
@@ -81,7 +82,8 @@ The project selects supported hosts, model and reasoning effort, tools, permissi
 
 ## Documentation
 
-- Keep current docs factual: boundaries, responsibilities, contracts, behavior, commands, and actual limitations. Plans hold concrete proposed changes, unresolved decisions, and remaining work. Remove repeated explanations, review histories, unnecessary examples, and evidence narratives. Keep required review reports with their changes.
+- State current behavior, constraints, and operating conditions directly: boundaries, responsibilities, contracts, commands, and actual limitations. Remove boilerplate framing, repeated explanations, review histories, unnecessary examples, and evidence narratives. Keep timing conditions and decision rationale only where they affect the contract or explain a lasting decision. Plans hold concrete proposed changes, unresolved decisions, and remaining work. Keep required review reports with their changes.
+- Give each affected topic one canonical home reachable from its nearest existing overview or index. Update incoming links when pages or sections move. Run the [documentation reference checker](development.md#acceptance-and-evidence) for link targets and anchors; review placement and meaning by hand.
 
 ## Memory
 

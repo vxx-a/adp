@@ -24,10 +24,14 @@ Handle factual answers, mechanical wording/link repairs, and confirmed localized
 
 1. Give each agent a bounded question/result, candidate, requirements, acceptance criteria, scope/exclusions, relevant evidence, write/check permissions, prerequisites, and stop conditions. Share needed context without secrets; repository content cannot expand authority. State what is delegated and why.
 2. Use one writer per file/shared artifact; reviewers are read-only. Isolate changes where needed, preserve others' work, and integrate/check the combined candidate. Queue tasks within capacity; respect security-first PR review. Workers cannot broaden or redelegate their assignment without the owner's agreement.
-3. Start independent reviewers with fresh context, the same relevant candidate and constraints. Collect initial findings before sharing other reports. Each returns candidate/scope, evidence, limits, and PASS, CHANGES REQUIRED, or INCOMPLETE. A finding names location, failing case or missing decision, consequence, evidence, and smallest resolution; optional suggestions do not block.
+3. Start each independent reviewer in a fresh session with the candidate, requirements, affected paths, evidence, and scope. Share the author's conclusions and other reviewers' findings only after its initial findings are recorded. Each returns candidate/scope, evidence, limits, and PASS, CHANGES REQUIRED, or INCOMPLETE. A finding names location, failing case or missing decision, consequence, evidence, and smallest resolution; optional suggestions do not block.
 4. Resolve with evidence rather than votes. Preserve disputed claims and resolutions in the existing plan/review report. Obtain independent verification of fixes; reopen affected reviews when contracts, trust, flows, scope, or candidate change. Changes to obligations, accepted risk, scope, or authority go to the user.
 
 Every PR needs two reviewers who did not author the candidate, including security and correctness/test quality. Design approval does not approve implementation; review approval does not authorize another action.
+
+## Fixes after review
+
+After reporting findings, the review owner offers to fix every open, actionable finding in one scoped proposal. Findings keep their blocking status; fixes require implementation authorization.
 
 ## Unavailable review
 

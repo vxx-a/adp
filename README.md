@@ -24,12 +24,13 @@ Architecture: system boundaries, data ownership, dependencies, shared technical 
 Program design: components, contracts, state, invariants, interactions, failure behavior.
 Code: scoped changes and bug fixes under ADP coding rules, with docs kept current.
 Review: independent check of correctness, tests, and agreement between requirements, code, and docs.
-Completion: verifies acceptance, review, and docs before work is done.
+Completion: verifies acceptance, review, docs, and cleanup of task processes and temporary code before work is done.
 #### Testing
 Selects, writes, and runs unit, integration, contract, end-to-end, UI, performance, mutation, and static checks.
 #### Security
 Security code review of PRs and changes, before general review.
 Vulnerability search against authorized isolated staging targets; verifies security fixes.
+Dependency scans for known vulnerabilities (CVEs).
 #### UI/UX
 Designs, implements, and evaluates web and native interfaces for user tasks, accessibility, and existing visual direction. Basic design guidelines. 
 #### Git and release
@@ -39,11 +40,12 @@ Release preparation, qualification, publishing, deployment, and environment reco
 #### Operations
 Basic ops setup: CI/CD, Git protection, deployment, recovery, and monitoring.
 Monitoring: read-only inspection of environments, alerts, incidents, and service or agent runs.
+System administration: runs existing runbooks on a named host for service lifecycle, package maintenance, and disk or filesystem housekeeping.
 
 ## Documentation
 
 - [Checks](#checks): local commands and supported reference syntax.
-- [Operations policies](docs/operations.md): CI/CD and ops setup, service and agent monitoring, and implementation limits.
+- [Operations policies](docs/operations.md): CI/CD and ops setup, service and agent monitoring, system administration, and implementation limits.
 - [Skill evaluations](docs/evaluations.md): disposable projects, behavioral checks, and host verification limits.
 - [Product and export boundary](docs/product.md): canonical sources, ownership, and shipped capabilities.
 

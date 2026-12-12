@@ -46,6 +46,7 @@ Select critical acceptance flows and relevant failures. Exercise public entry po
 
 Apply the [accessibility baseline and project target](ui-ux/guidelines.md#accessibility) and selected platform targets. Reuse component tests for local behavior and end-to-end tests across the application. Check affected navigation, forms, validation, loading, empty/partial/error/success/denied states, and recovery.
 
+- Interactions: every distinct hover or click/tap interaction in the affected UI, including its visible state, action outcome, and applicable keyboard behavior. Cover identical instances through shared component tests; check screen-specific behavior in context.
 - Accessibility: required automation plus manual keyboard/focus movement and restoration, names/feedback, supported screen readers, contrast/non-color cues, usable targets, text scaling, and applicable accessibility settings. Automation alone cannot establish conformance.
 - Web: supported browsers, viewports, responsive navigation, input methods, clipping, overflow, readability, and control usability.
 - Native: supported OS/devices, safe areas, platform navigation/controls, keyboard, permissions, app resume, and applicable platform accessibility services/settings.

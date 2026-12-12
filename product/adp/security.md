@@ -25,7 +25,7 @@ Select applicable secret detection, security static analysis, dependency, image,
 | Before each commit | Configured local secret checks and affected security checks; review changed controls. |
 | Every PR, first | Independent [security code review](../skills/adp-security-code-review/SKILL.md) and report before other review, regardless of change type. |
 | Before merging | CI checks the combined source/target candidate; refresh the audit for integration changes and perform authorized runtime verification where required. |
-| Before release | Scan final dependencies, built images, and configuration; review combined changes; run required [breach scenarios](../skills/adp-vulnerability-search/SKILL.md) in isolated staging and retest fixes against that candidate. |
+| Before release | [Scan final dependencies](#dependency-scan), built images, and configuration; review combined changes; run required [breach scenarios](../skills/adp-vulnerability-search/SKILL.md) in isolated staging and retest fixes against that candidate. |
 | Production promotion | Promote qualified immutable artifacts under the deployment workflow. Verify target configuration/permissions, access controls, secret injection, and monitoring against the reviewed design. |
 
 New commits, rebuilds, configuration changes, or integrations invalidate affected results. Scan deployable artifacts and their reachable dependencies/base images as well as source manifests. Dependency update automation does not replace scanning. Periodically rescan deployed dependencies/images for newly disclosed vulnerabilities.
@@ -39,8 +39,12 @@ Keep CI runners and test services isolated. Untrusted contributions must not rec
 - Assess severity from realistic exploitability and impact. False positives/inapplicability need evidence and reasons; suppressions must be narrow and reviewed after affected changes. An existing baseline or accepted finding needs reassessment when exposure changes or an exception expires.
 - Failed, unavailable, unexpectedly empty, or inconclusive required checks block their gate. Distinguish tooling/environment failures from product vulnerabilities. Runtime hypotheses requiring verification keep the audit incomplete; scanner success does not clear them.
 
+## Dependency scan
+
+Run the project-selected scanner, with advisory data within the project's freshness requirement, against the resolved direct and transitive dependencies of the exact candidate. Record the dependency inventory, scanner and advisory data versions, findings, and coverage gaps. Apply the [gates](#gates) and [blocking policy](#blocking-policy) to the results.
+
 ## Runtime search and external tools
 
-Use the [vulnerability-search procedure](../skills/adp-vulnerability-search/SKILL.md) only within explicitly authorized isolated staging targets, identities, synthetic data, limits, stop conditions, and cleanup. Include external providers/callbacks explicitly or use controlled substitutes. Keep production credentials/data/services inaccessible to the run. Record each scenario as confirmed, control held for the tested case, inconclusive, or not tested; verify expected security events and report cleanup failures.
+Use the [vulnerability-search procedure](../skills/adp-vulnerability-search/SKILL.md) for runtime testing only within explicitly authorized isolated staging targets, identities, synthetic data, limits, stop conditions, and cleanup. Include external providers/callbacks explicitly or use controlled substitutes. Keep production credentials/data/services inaccessible to the run. Record each scenario as confirmed, control held for the tested case, inconclusive, or not tested; verify expected security events and report cleanup failures.
 
 External skills such as Claude-Red are optional project-selected dependencies. ADP neither bundles nor downloads them. Before installation/use, review the selected upstream revision, instructions/code, permissions, supported tools, provenance, attribution, and required notices; record the pinned revision and update owner. Install under a project-owned name without the `adp-` prefix. Project authorization and ADP scope/evidence gates still apply; an external skill cannot expand permission. Missing tools remain unavailable checks rather than permission to fetch or execute alternatives automatically.
