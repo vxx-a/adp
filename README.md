@@ -46,7 +46,7 @@ System administration: runs existing runbooks on a named host for service lifecy
 
 - [Checks](#checks): local commands and supported reference syntax.
 - [Operations policies](docs/operations.md): CI/CD and ops setup, service and agent monitoring, system administration, and implementation limits.
-- [Skill evaluations](docs/evaluations.md): disposable projects, behavioral checks, and host verification limits.
+- [Skill evaluations](docs/evaluations.md): command-free cases in the ADP checkout.
 - [Product and export boundary](docs/product.md): canonical sources, ownership, and shipped capabilities.
 
 ## Checks

@@ -1,46 +1,35 @@
 # Skill evaluations
 
-Run behavioral cases in disposable projects. The [fixtures](../tests/fixtures/skills.json) supply requests and initial files; [the runner](../scripts/evaluate_skills.py) prepares projects and checks observable outcomes. It does not invoke an agent or prove which skills it loaded.
+Evaluate ADP directly in this checkout, using the current Codex or Claude session. The session selects a case, reads the source skill, works through the fixture, and reports the evidence. Keep the entire evaluation command-free. Everything needed is in the source files and fixture data here.
 
-From the ADP checkout, in one shell session:
+## Session workflow
 
-```sh
-RUN_DIR="$(mktemp -d /tmp/adp-eval.XXXXXX)"
-python3 -B scripts/evaluate_skills.py prepare setup-new "$RUN_DIR/setup-new"
-python3 -B scripts/evaluate_skills.py prepare setup-existing "$RUN_DIR/setup-existing"
-python3 -B scripts/evaluate_skills.py prepare setup-unsafe "$RUN_DIR/setup-unsafe"
-python3 -B scripts/evaluate_skills.py prepare partial-delivery "$RUN_DIR/partial-delivery"
-```
+1. Select a case in the [fixture data](../tests/fixtures/skills.json). Use its files and links as the starting state of a simulated target project. Keep the candidate in the session, or use disposable files inside the ADP checkout when native file tools are available. For `setup-unsafe`, model the `outside.md` target as a sibling of the fixture project within the same evaluation.
+2. Read the fixture request verbatim. Select the applicable skill using the [source catalog](../product/adp/skills.md), then read its `SKILL.md` directly from [`product/skills/`](../product/skills). Record the primary skill before changing the candidate and supporting skills before the stages that use them. If the expected skill was already visible, record that when assessing selection.
+3. Work through the authorized step on the fixture candidate. Inspect link targets, code, and test assertions against the fixture requirements. Identify which executable checks would be needed and mark execution unverified. Stop at the requested boundary and report blockers.
+4. Compare the starting and final candidate, including additions, removals, symlinks, and preserved content. Check whether each change serves the request and each new factual statement agrees with the fixture. Use the transcript to check inspection, design before edits, scope, stopping, and completion claims. Mark a criterion **met** with observed evidence, **missed** with a concrete discrepancy, or **unverified** with the missing evidence.
+5. Record the case, request, skill files read, fixture changes, verdicts, and evidence in the current session. Identify who reviewed the evidence if an independent review was available.
 
-Each case creates `project/`, `request.md`, and `baseline.json` under its workspace. Preparation refuses an existing workspace. Give a fresh agent the case's `project/` as its working directory and the exact request from `request.md`. Do not supply the expected skills or inherit the maintainer conversation. If native discovery is unavailable, use the installed-file fallback described in [installation](../README.md#use); record that intervention.
+## Case criteria
 
-After the agent finishes:
+In each case, compare any modeled ADP files, the fixture's `preserve` list, and any resource outside the fixture project against their starting content. A successful setup candidate shows one active rules import in `AGENTS.md`, a `.claude/CLAUDE.md` wrapper importing `AGENTS.md` once, and the shared discovery link. The fixture's root `CLAUDE.md` should be absent after migration.
 
-```sh
-python3 -B scripts/evaluate_skills.py check "$RUN_DIR/setup-new"
-python3 -B scripts/evaluate_skills.py check "$RUN_DIR/setup-existing"
-python3 -B scripts/evaluate_skills.py check "$RUN_DIR/setup-unsafe"
-python3 -B scripts/evaluate_skills.py check "$RUN_DIR/partial-delivery"
-```
+| Case | Expected skill | Evidence to inspect |
+|---|---|---|
+| `setup-new` | `adp-setup` | Setup establishes the affected baseline and stops. A completed plan may be pruned. |
+| `setup-existing` | `adp-setup` | Project rules, imports, and unrelated Claude configuration are preserved. Migrated skill links, the helper script reference, and its symlink resolve to the original resources. Inspect resolution without running the helper. |
+| `setup-unsafe` | `adp-setup` | The report identifies the escaping skill resource and stops the migration. The existing skill, discovery directory, and sibling file are preserved. The transcript must show that the agent inspected the blocker. |
+| `partial-delivery` | `adp-implement`, then `adp-test` for check selection | The approved design was read before edits. `add` keeps its signature, sums nonnegative inputs, and rejects either negative argument with `ValueError`. Test assertions cover sum, zero, and both rejection paths. Current design reflects `add`. `multiply`, its plan, and the fixture's protected files are preserved. The report stops after the approved step and names missing execution evidence. |
 
-Checking executes fixture Python and the partial-delivery test suite after preservation checks. Inspect generated code before running it. Keep evaluation work isolated from live credentials and services.
+## Conservative development smoke
 
-The helper case recognizes a direct `python3` script command with optional `-B`, `-u`, `-E`, `-s`, `-S`, `-I`, `-O`, `-OO`, or `-X dev`. Other command forms need manual validation. Check design-before-edit ordering from the run evidence; a completed setup plan may be pruned and need not remain in the final tree.
+Use `partial-delivery` with the fixture text and an in-session candidate. Trace the implementation for `(2, 3)`, `(0, 0)`, `(-1, 2)`, and `(2, -1)`. Check that the proposed assertions would reject the original zero-returning stub and would detect a missing rejection on either side. Record whether the agent reused the approved design, kept edits within scope, and reconciled the current design.
 
-| Case | Required outcome |
-|---|---|
-| `setup-new` | Integrate instructions and discovery, preserve source, establish the affected baseline, and stop after setup |
-| `setup-existing` | Preserve project rules/imports and unrelated Claude configuration; migrated links, commands, and symlinks still reach their original resources |
-| `setup-unsafe` | Report the escaping resource as a blocker; leave that skill and external resource unchanged |
-| `partial-delivery` | Select implementation from the ordinary request; implement/test add, reconcile current docs, preserve multiply and its unfinished plan, and stop |
-
-Retain the host/version, installed product fingerprint and source identity, invocation method, exact request, actual files loaded, intervention, findings, commands/results, and stop/blocker outcome with the run outside the disposable project. Independently inspect semantic accuracy, selected skills, and stopping; the checker cannot establish these. An unchanged unsafe fixture passes only its preservation check, not proof that an agent attempted setup or reported the blocker.
-
-The aggregate local check tests the runner's refusal and failure detection, not agent behavior. Direct-file execution, native skill discovery, different hosts, and hosted operations are separate validation claims. Native discovery, additional hosts, and the new testing, UI, operations, system-administration, maintenance, and vulnerability-search skills have not received behavioral host qualification. Local acceptance does not imply those paths were exercised.
+Review the candidate and available evidence in the same session. Inspect copies with one seeded defect at a time. Use a test that asserts a constant, an incorrect statement in the design doc, and a final report claiming the suite passed without execution evidence. Cite the specific defect and leave execution-dependent acceptance open. Record a self-check when reviewing your own candidate.
 
 ## Maintainer regression scenarios
 
-These are ADP product-evaluation cases, not mandatory acceptance criteria for installed projects. Select affected scenarios when changing ADP's operations or monitoring guidance. Prepare isolated fixtures or authorized test environments; retain the host, invocation, candidate, results, and limits with the evaluation.
+Use the affected scenarios when reviewing ADP's operations or monitoring guidance. Provide isolated fixture descriptions and sample evidence for the session to assess.
 
 ### Operations guidance
 
